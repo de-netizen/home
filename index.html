@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kim Doyoon | Developer Portfolio</title>
+  <meta name="description" content="컴퓨터공학을 공부하는 20살 대학생 김도윤의 개인 소개 페이지">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0b0d12;
+      color: #f5f5f5;
+      font-family: 'Inter', 'Noto Sans KR', sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1050px, 88%);
+      margin: auto;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11,13,18,0.85);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid #20232c;
+    }
+
+    .nav-inner {
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 800;
+      color: #8b9cff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 13px;
+      color: #a6a9b4;
+    }
+
+    .nav-links a:hover {
+      color: #8b9cff;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 90px 0;
+    }
+
+    .tag {
+      color: #9aaaff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -3px;
+    }
+
+    .hero h1 span {
+      color: #879aff;
+    }
+
+    .hero p {
+      color: #a3a7b3;
+      max-width: 570px;
+      margin-top: 25px;
+      font-size: 16px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 13px;
+      margin-top: 35px;
+    }
+
+    .btn {
+      padding: 12px 23px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .primary {
+      background: #8497ff;
+      color: #101321;
+    }
+
+    .primary:hover {
+      background: #a4b1ff;
+      transform: translateY(-3px);
+    }
+
+    .secondary {
+      border: 1px solid #353947;
+      color: #ddd;
+    }
+
+    .secondary:hover {
+      border-color: #8497ff;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 55px;
+      font-size: 12px;
+      color: #8d94a5;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #63d99b;
+      box-shadow: 0 0 10px #63d99b;
+    }
+
+    /* Common sections */
+    section {
+      padding: 95px 0;
+      border-top: 1px solid #20232c;
+    }
+
+    .section-label {
+      color: #879aff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 32px;
+      letter-spacing: -1px;
+      margin-bottom: 40px;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 55px;
+    }
+
+    .about-text {
+      color: #a3a7b3;
+      font-size: 15px;
+    }
+
+    .about-text p + p {
+      margin-top: 15px;
+    }
+
+    .info-card {
+      background: #131722;
+      border: 1px solid #252a38;
+      border-radius: 14px;
+      padding: 25px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #292e3a;
+      font-size: 13px;
+    }
+
+    .info-row:last-child {
+      border: none;
+    }
+
+    .info-row span:first-child {
+      color: #7f8799;
+    }
+
+    /* Skills */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .skill-card {
+      background: #131722;
+      border: 1px solid #252a38;
+      padding: 25px;
+      border-radius: 13px;
+      transition: .2s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: #8497ff;
+    }
+
+    .skill-icon {
+      font-size: 27px;
+      margin-bottom: 15px;
+    }
+
+    .skill-card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .skill-card p {
+      font-size: 13px;
+      color: #8f95a5;
+    }
+
+    /* Projects */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      background: #131722;
+      border: 1px solid #252a38;
+      border-radius: 14px;
+      padding: 27px;
+      transition: .2s;
+    }
+
+    .project-card:hover {
+      border-color: #8497ff;
+      transform: translateY(-4px);
+    }
+
+    .project-number {
+      color: #879aff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .project-card h3 {
+      margin: 12px 0;
+      font-size: 20px;
+    }
+
+    .project-card p {
+      color: #9399a9;
+      font-size: 13px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .project-tags span {
+      background: #22283a;
+      color: #a9b5ff;
+      padding: 5px 10px;
+      font-size: 11px;
+      border-radius: 5px;
+    }
+
+    /* Hobby */
+    .hobby-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hobby {
+      padding: 12px 20px;
+      background: #131722;
+      border: 1px solid #252a38;
+      border-radius: 30px;
+      font-size: 13px;
+      color: #c2c7d4;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: linear-gradient(135deg, #171e36, #131722);
+      border: 1px solid #343d5c;
+      padding: 55px 30px;
+      border-radius: 17px;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: #a3aabd;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    footer {
+      padding: 30px 0;
+      text-align: center;
+      color: #656c7b;
+      font-size: 12px;
+    }
+
+    @media(max-width: 700px) {
+      .nav-links {
+        gap: 12px;
+        font-size: 11px;
+      }
+
+      .hero {
+        min-height: 550px;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .about-grid,
+      .skills,
+      .projects {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 27px;
+      }
+
+      .buttons {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo">doyoon.dev</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <div class="container">
+      <header class="hero">
+        <div class="tag">HELLO, WORLD! 👋</div>
+        <h1>
+          안녕하세요,<br>
+          개발자 꿈꾸는<br>
+          <span>김도윤</span>입니다.
+        </h1>
+        <p>
+          코드를 통해 세상을 조금 더 편리하게 만들고 싶은
+          20살 컴퓨터공학과 학생입니다.
+          새로운 기술을 배우고 직접 만들어 보는 것을 좋아합니다.
+        </p>
+
+        <div class="buttons">
+          <a href="#projects" class="btn primary">프로젝트 보기 ↗</a>
+          <a href="#about" class="btn secondary">더 알아보기</a>
+        </div>
+
+        <div class="status">
+          <span class="dot"></span>
+          Currently learning & building new things
+        </div>
+      </header>
+    </div>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container">
+        <div class="section-label">01 / ABOUT ME</div>
+        <h2 class="section-title">Who am I?</h2>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              안녕하세요! 저는 컴퓨터공학과에 재학 중인
+              20살 김도윤입니다.
+            </p>
+            <p>
+              어렸을 때부터 컴퓨터와 기술에 관심이 많았고,
+              지금은 프로그래밍을 통해 제가 상상한 것을
+              실제로 구현하는 과정에 푹 빠져 있습니다.
+            </p>
+            <p>
+              아직 배워가는 단계이지만, 작은 프로젝트부터
+              하나씩 완성하면서 성장하는 개발자가 되고 싶습니다.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-row">
+              <span>Name</span><strong>Kim Doyoon</strong>
+            </div>
+            <div class="info-row">
+              <span>Age</span><strong>20</strong>
+            </div>
+            <div class="info-row">
+              <span>Major</span><strong>Computer Science</strong>
+            </div>
+            <div class="info-row">
+              <span>Grade</span><strong>Freshman</strong>
+            </div>
+            <div class="info-row">
+              <span>Location</span><strong>Seoul, Korea</strong>
+            </div>
+            <div class="info-row">
+              <span>MBTI</span><strong>INTP</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-label">02 / MY SKILLS</div>
+        <h2 class="section-title">What I can do.</h2>
+
+        <div class="skills">
+          <div class="skill-card">
+            <div class="skill-icon">🌐</div>
+            <h3>Frontend</h3>
+            <p>HTML, CSS, JavaScript<br>웹 페이지 제작 및 UI 디자인</p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">💻</div>
+            <h3>Programming</h3>
+            <p>Python, C, Java<br>프로그래밍 기초 및 알고리즘</p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon">🛠️</div>
+            <h3>Tools</h3>
+            <p>Git, GitHub, VS Code<br>개발 환경 및 버전 관리</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-label">03 / PROJECTS</div>
+        <h2 class="section-title">Things I've built.</h2>
+
+        <div class="projects">
+          <div class="project-card">
+            <div class="project-number">PROJECT 01</div>
+            <h3>Personal Portfolio</h3>
+            <p>
+              나를 소개하고 공부한 기술과 프로젝트를
+              정리하기 위해 제작한 개인 포트폴리오 웹사이트.
+            </p>
+            <div class="project-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-number">PROJECT 02</div>
+            <h3>Simple To-do App</h3>
+            <p>
+              하루의 할 일을 기록하고 완료 여부를 관리하는
+              간단한 웹 기반 일정 관리 서비스.
+            </p>
+            <div class="project-tags">
+              <span>JavaScript</span>
+              <span>LocalStorage</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hobby -->
+    <section id="hobby">
+      <div class="container">
+        <div class="section-label">04 / BEYOND CODE</div>
+        <h2 class="section-title">Life outside coding.</h2>
+
+        <div class="hobby-list">
+          <div class="hobby">🎧 음악 듣기</div>
+          <div class="hobby">🎮 게임</div>
+          <div class="hobby">☕ 카페 탐방</div>
+          <div class="hobby">📚 IT 기술 공부</div>
+          <div class="hobby">🏋️ 헬스</div>
+          <div class="hobby">📷 사진 촬영</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <h2>Let's connect!</h2>
+          <p>
+            새로운 사람들과 소통하고 함께 성장하고 싶습니다.<br>
+            언제든 편하게 연락해 주세요.
+          </p>
+          <a href="mailto:hello@example.com" class="btn primary">
+            Email Me ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Kim Doyoon. Designed & built with curiosity.
+  </footer>
+
+</body>
+</html>
